@@ -1,0 +1,16 @@
+
+=== Truly unseen fault conditions vs the trained 4-class model ===
+model: nSV 75, threshold max-K < 0.9377
+known 3 hp test windows: flagged UNKNOWN 1.9 %  (false alarms)  accuracy of the rest 98.21 %
+AUROC known (3 hp) vs unseen: 0.476
+
+recording          windows  UNKNOWN  right location  wrong class  called Normal
+OR @3:00 0.007"        470     4.3%           60.4%        35.3%           0.0%
+OR @3:00 0.021"        470     2.6%           70.2%        27.2%           0.0%
+OR @12:00 0.007"       470     3.4%           68.9%        27.7%           0.0%
+OR @12:00 0.021"       470     4.3%           60.4%        35.3%           0.0%
+Inner 0.028"           470     2.6%           25.3%        72.1%           0.0%
+Ball 0.028"            470     3.4%            2.3%        94.3%           0.0%
+ALL unseen            2820     3.4%           47.9%        48.7%           0.0%
+
+acceptable = UNKNOWN + right location;  wrong class = a confident wrong answer

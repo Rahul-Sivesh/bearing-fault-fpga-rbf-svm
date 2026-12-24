@@ -1,0 +1,22 @@
+z range: known -3.13..7.00   unseen -8.18..11.49   saturated values: 0
+model: C=256, gamma=2^-6, support vectors 75 per class [7, 14, 27, 27]
+alpha int16 range -16384..16384   bias range -6484428..31651363
+K_THR = 61450  (0.9377)  from 5 % of known 2 hp validation windows
+
+=== 3 hp test (1,534 known windows) ===
+float SVM accuracy           98.24 %
+integer golden accuracy      98.11 %   same class as float on 1530/1534 windows
+flagged UNKNOWN (false alarm) 1.89 %   accuracy of the rest 98.07 %
+
+=== 24 unseen recordings (2,817 windows) ===
+flagged UNKNOWN 67.63 %   called Normal 0.00 %
+AUROC known vs unseen (integer max-K) 0.9602
+   OR @3:00 0.007"    UNKNOWN  100.0 %
+   OR @3:00 0.021"    UNKNOWN    1.7 %
+   OR @12:00 0.007"   UNKNOWN    4.9 %
+   OR @12:00 0.021"   UNKNOWN  100.0 %
+   Inner 0.028"       UNKNOWN  100.0 %
+   Ball 0.028"        UNKNOWN  100.0 %
+
+largest d2 = 29151526  (accumulator is 40 bits: < 1099511627776)
+cycles (1 MAC/cycle): 75 SVs x 16 features = 1200  + pipeline  ->  about 24 us at 50 MHz

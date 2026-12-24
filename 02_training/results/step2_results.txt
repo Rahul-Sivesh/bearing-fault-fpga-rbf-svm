@@ -1,0 +1,53 @@
+features: 16, log on spectral: True
+windows: train 2824  val 1529  test 1534   z range -3.13..7.00
+
+Grouped 10-fold CV (train = 0/1 hp):   C    gamma     CV acc        nSV
+                                      16  1/128    98.24 +/- 3.02 %   237
+                                      16  1/64     98.26 +/- 2.99 %   177
+                                      16  1/32     97.95 +/- 3.17 %   141
+                                      16  1/16     97.93 +/- 3.17 %   137
+                                      64  1/128    98.34 +/- 2.66 %   129
+                                      64  1/64     98.26 +/- 2.54 %   109
+                                      64  1/32     97.99 +/- 2.97 %   100
+                                      64  1/16     97.84 +/- 3.45 %   110
+                                     256  1/128    98.31 +/- 2.23 %    78
+                                     256  1/64     98.00 +/- 2.41 %    75
+                                     256  1/32     97.45 +/- 3.38 %    84
+                                     256  1/16     97.24 +/- 4.94 %   102
+chosen (fewest SVs within 0.5 % of best CV): C=256, gamma=1/64, CV 98.00 %, nSV 75
+
+=== 3 hp test ===
+RBF-SVM: acc 98.24 %  balanced 98.09 %  recall N/I/O/B 1.000 / 0.952 / 0.972 / 1.000  faulty->normal 0
+[[473   0   0   0]
+ [  0 337   0  17]
+ [  0   0 344  10]
+ [  0   0   0 353]]
+Dense NN 16-64-32-4 (float, 5 seeds): 98.40 +/- 0.22 %
+Dense NN (median seed): acc 98.50 %  balanced 98.38 %  recall N/I/O/B 1.000 / 0.966 / 0.975 / 0.994  faulty->normal 1
+McNemar SVM vs NN: SVM-only correct 5, NN-only correct 9, p = 0.424
+
+Per-recording SVM accuracy (3 hp):
+   100 Normal  0 mil:  100.0 %
+   108 Inner   7 mil:  100.0 %
+   121 Ball    7 mil:  100.0 %
+   133 Outer   7 mil:  100.0 %
+   172 Inner  14 mil:   85.5 %
+   188 Ball   14 mil:  100.0 %
+   200 Outer  14 mil:   92.4 %
+   212 Inner  21 mil:  100.0 %
+   225 Ball   21 mil:  100.0 %
+   237 Outer  21 mil:   99.2 %
+
+=== Leave-one-load-out ===
+  test 0 hp: 99.31 %
+  test 1 hp: 99.80 %
+  test 2 hp: 100.00 %
+  test 3 hp: 97.98 %
+  mean 99.27 +/- 0.79 %
+
+=== Unknown-fault test: train 0/1 hp without class u, threshold on 2 hp, test 3 hp ===
+AUROC: 1.0 = unknown windows perfectly separated from known ones, 0.5 = chance
+  unknown=Normal AUROC max-K 1.000 (NN softmax 0.000)  unknown rejected 100.0 %  known rejected  6.0 %  known acc 97.09 %
+  unknown=Inner  AUROC max-K 0.980 (NN softmax 0.551)  unknown rejected 100.0 %  known rejected  5.1 %  known acc 99.11 %
+  unknown=Outer  AUROC max-K 0.829 (NN softmax 0.315)  unknown rejected  67.5 %  known rejected  2.9 %  known acc 98.17 %
+  unknown=Ball   AUROC max-K 0.726 (NN softmax 0.948)  unknown rejected   9.6 %  known rejected  2.3 %  known acc 100.00 %

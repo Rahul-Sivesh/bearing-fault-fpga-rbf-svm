@@ -1,0 +1,37 @@
+{
+ "nsv": 75,
+ "C": 256,
+ "gamma_shift": 6,
+ "k_thr": 61450,
+ "t_shift": 10,
+ "alpha_frac": 6,
+ "bias_frac": 22,
+ "features": [
+  "rms",
+  "std",
+  "kurtosis_excess",
+  "skewness",
+  "peak_to_peak",
+  "crest",
+  "shape",
+  "impulse",
+  "E_BPFO",
+  "E_BPFI",
+  "E_fB",
+  "E_2BPFO",
+  "E_2BPFI",
+  "E_2fB",
+  "spectral_centroid",
+  "spectral_energy"
+ ],
+ "log_features": [
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15
+ ]
+}

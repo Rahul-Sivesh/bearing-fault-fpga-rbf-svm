@@ -1,0 +1,13 @@
+T1 registers           :   ok
+T2 AXI-Stream input    :   ok  (CYCLES register = 2177)
+T3 Z_WR register input :   ok
+T4 model reload        :   ok
+T5 K_THR = 0 (no reject):   ok  (UNKNOWN outputs: 0)
+--------------------------------------------------------------
+svm_top system test: 4491 window checks, 0 failures, COUNT register = 4491
+RESULT: PASS
+--------------------------------------------------------------
+- ../tb/tb_svm_top.sv:180: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.54
+- Verilator: $finish at 203ms; walltime 4.113 s; speed 49.350 ms/s
+- Verilator: cpu 4.100 s on 1 threads; allocated 4 MB

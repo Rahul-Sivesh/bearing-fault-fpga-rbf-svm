@@ -1,0 +1,101 @@
+{
+ "use_log": true,
+ "n_feat": 16,
+ "C": 256,
+ "gamma": 0.015625,
+ "gamma_shift": 6,
+ "cv": 0.9800216039026829,
+ "nsv": 75,
+ "test_acc": 0.9823989569752282,
+ "nn_acc_mean": 0.9839634941329856,
+ "lolo": [
+  0.993050193050193,
+  0.9980379332897319,
+  1.0,
+  0.9797913950456323
+ ],
+ "open_set": {
+  "Normal": {
+   "auc": 1.0,
+   "auc_nn_softmax": 0.0,
+   "unknown_rejected": 1.0,
+   "known_rejected": 0.060320452403393024,
+   "known_acc": 0.970912738214644
+  },
+  "Inner": {
+   "auc": 0.9795006224265058,
+   "auc_nn_softmax": 0.5512975198697692,
+   "unknown_rejected": 1.0,
+   "known_rejected": 0.05084745762711865,
+   "known_acc": 0.9910714285714286
+  },
+  "Outer": {
+   "auc": 0.828668725462032,
+   "auc_nn_softmax": 0.31514172172747296,
+   "unknown_rejected": 0.6751412429378532,
+   "known_rejected": 0.0288135593220339,
+   "known_acc": 0.981675392670157
+  },
+  "Ball": {
+   "auc": 0.7259620574104146,
+   "auc_nn_softmax": 0.9484783865404313,
+   "unknown_rejected": 0.09631728045325778,
+   "known_rejected": 0.02286198137171888,
+   "known_acc": 1.0
+  }
+ },
+ "mu_q248": [
+  61,
+  61,
+  1136,
+  5,
+  686,
+  1263,
+  352,
+  1884,
+  1031,
+  1021,
+  959,
+  912,
+  895,
+  768,
+  1972,
+  2828
+ ],
+ "sd_q248": [
+  51,
+  51,
+  1711,
+  39,
+  714,
+  519,
+  62,
+  1095,
+  361,
+  346,
+  297,
+  355,
+  338,
+  241,
+  104,
+  407
+ ],
+ "feat_names": [
+  "rms",
+  "std",
+  "kurtosis_excess",
+  "skewness",
+  "peak_to_peak",
+  "crest",
+  "shape",
+  "impulse",
+  "log1p(E_BPFO)",
+  "log1p(E_BPFI)",
+  "log1p(E_fB)",
+  "log1p(E_2BPFO)",
+  "log1p(E_2BPFI)",
+  "log1p(E_2fB)",
+  "log1p(spectral_centroid)",
+  "log1p(spectral_energy)"
+ ]
+}

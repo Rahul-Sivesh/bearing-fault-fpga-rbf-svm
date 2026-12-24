@@ -1,0 +1,5 @@
+,Precision,Recall,F1,Jaccard,Youden J,Support
+Normal,1.0,1.0,1.0,1.0,1.0,708
+Inner,1.0,1.0,1.0,1.0,1.0,704
+Outer,1.0,1.0,1.0,1.0,1.0,707
+Ball,1.0,1.0,1.0,1.0,1.0,705

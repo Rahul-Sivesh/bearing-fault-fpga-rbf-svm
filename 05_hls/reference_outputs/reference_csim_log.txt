@@ -1,0 +1,17 @@
+Part 1 regression (NN vs deployed QAT model): 10/10
+  500 windows
+  1000 windows
+  1500 windows
+  2000 windows
+  2500 windows
+  3000 windows
+  3500 windows
+  4000 windows
+  4500 windows
+  5000 windows
+  5500 windows
+Part 2: 5887 windows written to hls_out.txt
+        NN accuracy on 3 hp test windows: 1466/1534
+        AXI-Stream framing errors (beat count / TLAST): 0
+
+PASS: NN unchanged, z-score stream well-formed. Now run check_hls_out.py.

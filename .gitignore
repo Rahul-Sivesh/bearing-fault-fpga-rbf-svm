@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.mat
+obj_dir/
+xsim.dir/
+*.jou
+*.log
+.Xil/

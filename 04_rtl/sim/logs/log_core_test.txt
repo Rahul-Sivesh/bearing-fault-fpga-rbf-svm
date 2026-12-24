@@ -1,0 +1,10 @@
+--------------------------------------------------------------
+svm_core vs golden model: 1534 windows, 0 mismatching windows, 0 mismatching fields
+outputs: Normal 473  Inner 333  Outer 330  Ball 369  UNKNOWN 29
+latency: 2177..2177 clock cycles per window (start to done)
+RESULT: PASS
+--------------------------------------------------------------
+- ../tb/tb_svm_core.sv:87: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.54
+- Verilator: $finish at 67ms; walltime 1.132 s; speed 59.055 ms/s
+- Verilator: cpu 1.128 s on 1 threads; allocated 4 MB

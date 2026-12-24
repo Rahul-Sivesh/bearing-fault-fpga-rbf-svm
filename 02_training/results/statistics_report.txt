@@ -1,0 +1,88 @@
+==========================================================================================
+TESTS 1-3: classifier comparison over 10 grouped CV folds (all loads)
+==========================================================================================
+      RBF-SVM  Linear SVM  Dense NN  kNN (k=5)  Random Forest
+mean   0.9924      0.9929    0.9936     0.9578         0.9947
+std    0.0170      0.0146    0.0080     0.0411         0.0066
+min    0.9456      0.9524    0.9746     0.8606         0.9831
+max    1.0000      1.0000    1.0000     1.0000         1.0000
+
+[1] Shapiro-Wilk normality of fold accuracies (p < 0.05 -> not normal -> non-parametric tests)
+    RBF-SVM        W = 0.526  p = 7.42e-06  NOT normal
+    Linear SVM     W = 0.541  p = 1.10e-05  NOT normal
+    Dense NN       W = 0.808  p = 0.0183  NOT normal
+    kNN (k=5)      W = 0.857  p = 0.0701  normal
+    Random Forest  W = 0.802  p = 0.0154  NOT normal
+
+[2] Friedman test (H0: all classifiers perform the same)
+    chi^2 = 15.531, df = 4, p = 0.0037  -> differences exist
+    mean rank 2.30  RBF-SVM
+    mean rank 2.65  Linear SVM
+    mean rank 2.70  Random Forest
+    mean rank 2.80  Dense NN
+    mean rank 4.55  kNN (k=5)
+    Nemenyi critical difference CD = 1.929  (two models differ if their mean ranks differ by more)
+      significant: RBF-SVM vs kNN (k=5) (rank diff 2.25)
+
+[3] Wilcoxon signed-rank, RBF-SVM vs each classifier (paired by fold), Holm-corrected
+    vs Linear SVM     W = 26.5  p = 1.0000  Holm p = 1.0000  median diff +0.00 pts  n.s.
+    vs Dense NN       W = 17.0  p = 0.3125  Holm p = 0.9375  median diff +0.09 pts  n.s.
+    vs kNN (k=5)      W = 5.5  p = 0.0234  Holm p = 0.0938  median diff +2.57 pts  n.s.
+    vs Random Forest  W = 17.5  p = 0.3750  Holm p = 0.9375  median diff +0.00 pts  n.s.
+
+==========================================================================================
+TESTS 4-5: paired comparison on the 3 hp test windows (train 0/1 hp)
+==========================================================================================
+    RBF-SVM        test accuracy 98.24 %
+    Linear SVM     test accuracy 97.98 %
+    Dense NN       test accuracy 98.04 %
+    kNN (k=5)      test accuracy 97.26 %
+    Random Forest  test accuracy 96.48 %
+
+[4] McNemar exact test, RBF-SVM vs Dense NN
+    SVM right & NN wrong: 9   NN right & SVM wrong: 6   p = 0.6072  n.s.
+
+[5] Cochran's Q, all 5 classifiers on the same windows (H0: same error rate)
+    Q = 25.58, df = 4, p = 3.85e-05  differences exist
+    (windows overlap, so treat this p-value as optimistic; tests 2-3 are the reliable comparison)
+
+==========================================================================================
+TEST 6: unknown-fault scores, known 3 hp test vs 24 unseen recordings
+==========================================================================================
+[6] RBF-SVM max-K: H1 = known windows score HIGHER than unseen
+    per recording (10 known vs 24 unseen): U = 237, p = 5.33e-06, rank-biserial r = 0.975
+    per window  (1534 vs 2817): U = 4149424, p = 0.00e+00, r = 0.920  (= 2*AUROC - 1; p optimistic)
+[6] Dense NN softmax: H1 = known windows score HIGHER than unseen
+    per recording (10 known vs 24 unseen): U = 178, p = 0.0149, rank-biserial r = 0.483
+    per window  (1534 vs 2817): U = 3135908, p = 2.54e-134, r = 0.451  (= 2*AUROC - 1; p optimistic)
+
+==========================================================================================
+TEST 7: Kruskal-Wallis, each feature across the 4 classes (40 recordings, median per recording)
+==========================================================================================
+    spectral_centroid      H =  27.75  p = 4.09e-06  eps^2 = 0.688  *
+    E_BPFI                 H =  25.32  p = 1.32e-05  eps^2 = 0.620  *
+    E_2BPFI                H =  20.74  p = 1.19e-04  eps^2 = 0.493  *
+    E_2BPFO                H =  19.98  p = 1.72e-04  eps^2 = 0.472  *
+    shape                  H =  18.99  p = 2.75e-04  eps^2 = 0.444  *
+    peak_to_peak           H =  18.98  p = 2.76e-04  eps^2 = 0.444  *
+    rms                    H =  18.97  p = 2.78e-04  eps^2 = 0.443  *
+    std                    H =  18.97  p = 2.78e-04  eps^2 = 0.443  *
+    spectral_energy        H =  18.97  p = 2.78e-04  eps^2 = 0.443  *
+    E_BPFO                 H =  18.97  p = 2.78e-04  eps^2 = 0.443  *
+    E_2fB                  H =  18.87  p = 2.91e-04  eps^2 = 0.441  *
+    impulse                H =  18.11  p = 4.18e-04  eps^2 = 0.420  *
+    kurtosis_excess        H =  17.95  p = 4.50e-04  eps^2 = 0.415  *
+    crest                  H =  16.44  p = 9.23e-04  eps^2 = 0.373  *
+    E_fB                   H =  16.18  p = 0.0010  eps^2 = 0.366  *
+    skewness               H =  13.06  p = 0.0045  eps^2 = 0.279  *
+
+==========================================================================================
+TEST 8: bootstrap 95 % confidence intervals (2,000 resamples of RECORDINGS, stratified by class)
+==========================================================================================
+    SVM acc        mean 0.9823   95 % CI [0.9602, 0.9993]  
+    SVM F1         mean 0.9809   95 % CI [0.9575, 0.9993]  
+    NN acc         mean 0.9803   95 % CI [0.9595, 1.0000]  
+    SVM-NN acc     mean 0.0020   95 % CI [-0.0020, 0.0072]  n.s. (CI includes 0)
+    AUROC SVM      mean 0.9604   95 % CI [0.9197, 0.9892]  
+    AUROC NN       mean 0.7257   95 % CI [0.5656, 0.8678]  
+    AUROC SVM-NN   mean 0.2346   95 % CI [0.0862, 0.4023]  significant (CI excludes 0)

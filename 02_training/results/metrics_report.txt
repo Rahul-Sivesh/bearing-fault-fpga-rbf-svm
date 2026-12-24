@@ -1,0 +1,79 @@
+
+=== RBF-SVM - Training (0+1 hp) ===
+        Precision  Recall     F1  Jaccard  Youden J  Support
+Normal     1.0000  1.0000 1.0000   1.0000    1.0000      708
+Inner      1.0000  1.0000 1.0000   1.0000    1.0000      704
+Outer      1.0000  1.0000 1.0000   1.0000    1.0000      707
+Ball       1.0000  1.0000 1.0000   1.0000    1.0000      705
+confusion matrix (rows = true, cols = predicted; N/I/O/B):
+[[708   0   0   0]
+ [  0 704   0   0]
+ [  0   0 707   0]
+ [  0   0   0 705]]
+
+=== RBF-SVM - Validation (2 hp) ===
+        Precision  Recall     F1  Jaccard  Youden J  Support
+Normal     1.0000  1.0000 1.0000   1.0000    1.0000      472
+Inner      1.0000  1.0000 1.0000   1.0000    1.0000      352
+Outer      1.0000  1.0000 1.0000   1.0000    1.0000      352
+Ball       1.0000  1.0000 1.0000   1.0000    1.0000      353
+confusion matrix (rows = true, cols = predicted; N/I/O/B):
+[[472   0   0   0]
+ [  0 352   0   0]
+ [  0   0 352   0]
+ [  0   0   0 353]]
+
+=== RBF-SVM - Test (3 hp) ===
+        Precision  Recall     F1  Jaccard  Youden J  Support
+Normal     1.0000  1.0000 1.0000   1.0000    1.0000      473
+Inner      1.0000  0.9520 0.9754   0.9520    0.9520      354
+Outer      1.0000  0.9718 0.9857   0.9718    0.9718      354
+Ball       0.9289  1.0000 0.9632   0.9289    0.9771      353
+confusion matrix (rows = true, cols = predicted; N/I/O/B):
+[[473   0   0   0]
+ [  0 337   0  17]
+ [  0   0 344  10]
+ [  0   0   0 353]]
+
+=== Dense NN 16-64-32-4 - Test (3 hp) ===
+        Precision  Recall     F1  Jaccard  Youden J  Support
+Normal     0.9916  1.0000 0.9958   0.9916    0.9962      473
+Inner      1.0000  0.9548 0.9769   0.9548    0.9548      354
+Outer      1.0000  0.9718 0.9857   0.9718    0.9718      354
+Ball       0.9307  0.9887 0.9588   0.9208    0.9667      353
+confusion matrix (rows = true, cols = predicted; N/I/O/B):
+[[473   0   0   0]
+ [  0 338   0  16]
+ [  0   0 344  10]
+ [  4   0   0 349]]
+
+=== SUMMARY (all values 0-1) ===
+Model                          RBF-SVM                               Dense NN 16-64-32-4                              
+Split                Training (0+1 hp) Validation (2 hp) Test (3 hp)   Training (0+1 hp) Validation (2 hp) Test (3 hp)
+Accuracy                        1.0000            1.0000      0.9824              0.9996            1.0000      0.9804
+Balanced acc                    1.0000            1.0000      0.9809              0.9996            1.0000      0.9788
+Precision (macro)               1.0000            1.0000      0.9822              0.9996            1.0000      0.9806
+Recall (macro)                  1.0000            1.0000      0.9809              0.9996            1.0000      0.9788
+F1 (macro)                      1.0000            1.0000      0.9811              0.9996            1.0000      0.9793
+Jaccard (macro)                 1.0000            1.0000      0.9632              0.9993            1.0000      0.9598
+Youden J (macro)                1.0000            1.0000      0.9752              0.9995            1.0000      0.9724
+Precision (weighted)            1.0000            1.0000      0.9836              0.9996            1.0000      0.9815
+Recall (weighted)               1.0000            1.0000      0.9824              0.9996            1.0000      0.9804
+F1 (weighted)                   1.0000            1.0000      0.9825              0.9996            1.0000      0.9806
+Jaccard (weighted)              1.0000            1.0000      0.9660              0.9993            1.0000      0.9623
+Youden J (weighted)             1.0000            1.0000      0.9771              0.9995            1.0000      0.9742
+
+=== UNKNOWN DETECTION: known 3 hp test windows vs 24 unseen recordings ===
+Detector                  RBF-SVM max-K  Dense NN softmax
+Accuracy                         0.7837            0.6403
+Precision                        0.9850            0.9241
+Recall (unknown caught)          0.6763            0.4842
+Specificity (known kept)         0.9811            0.9270
+F1                               0.8019            0.6355
+Jaccard                          0.6694            0.4657
+Youden J                         0.6573            0.4112
+AUROC                            0.9602            0.7257
+TP                            1905.0000         1364.0000
+FP                              29.0000          112.0000
+FN                             912.0000         1453.0000
+TN                            1505.0000         1422.0000
